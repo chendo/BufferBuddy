@@ -28,6 +28,9 @@ class BufferBuddyPlugin(octoprint.plugin.SettingsPlugin,
 		self.enabled = False
 
 		self.state = 'initialising'
+		self.command_buffer_size = 0
+		self.planner_buffer_size = 0
+		self.sd_inflight_target = 4
 
 		self.advanced_ok_detected = False
 
@@ -111,6 +114,7 @@ class BufferBuddyPlugin(octoprint.plugin.SettingsPlugin,
 		self.enabled = self._settings.get_boolean(["enabled"])
 		self.min_cts_interval = self._settings.get_float(["min_cts_interval"])
 		self.sd_inflight_target = self._settings.get_int(["sd_inflight_target"])
+		self.send_plugin_state()
 
 	##~~ Frontend stuff
 	def send_message(self, type, message):
